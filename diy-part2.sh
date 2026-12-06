@@ -15,3 +15,6 @@
 
 # Modify default hostname
 #sed -i 's/OpenWrt/AX18USB/g' package/base-files/files/bin/config_generate
+# ---- 修复 ath11k-firmware 源失效（kvalo 仓库已下线，改用 CodeLinaro 镜像） ----
+sed -i 's#https://github.com/kvalo/ath11k-firmware.git#https://git.codelinaro.org/clo/ath-firmware/ath11k-firmware.git#' \
+    package/firmware/ath11k-firmware/Makefile 2>/dev/null || true
