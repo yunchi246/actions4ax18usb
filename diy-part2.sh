@@ -15,6 +15,11 @@
 
 # Modify default hostname
 #sed -i 's/OpenWrt/AX18USB/g' package/base-files/files/bin/config_generate
+# ---- 修复 ath11k-firmware 源失效（kvalo 仓库已下线，改用 CodeLinaro 镜像） ----
+sed -i 's#https://github.com/kvalo/ath11k-firmware.git#https://git.codelinaro.org/clo/ath-firmware/ath11k-firmware.git#' \
+    package/firmware/ath11k-firmware/Makefile 2>/dev/null || true
+grep -n codelinaro package/firmware/ath11k-firmware/Makefile || echo "WARN: ath11k sed 未生效"
+
 # ================= mihomo + metacubexd 网页面板 =================
 MIHOMO_VER=v1.19.34
 MIHOMO_URL="https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VER}/mihomo-linux-arm64-${MIHOMO_VER}.gz"
